@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Kompas Głosu</title>
+  <meta name="description" content="Osobisty trener płynności mowy, rozluźniania żuchwy, struktury wypowiedzi, small talku i storytellingu na iPhone'a." />
+  <meta name="theme-color" content="#E8E8EE" />
+
+  <!-- iOS PWA standalone experience -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Kompas Głosu" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <!-- Native Frosted iOS Navigation Bar -->
+    <header id="app-header" class="app-header">
+      <div class="header-row">
+        <button id="brand-btn" class="header-brand" type="button" aria-label="Kompas Głosu — ekran główny">
+          <span class="header-brand-title">Kompas Głosu</span>
+          <span id="header-context" class="header-brand-meta">M01/12</span>
+        </button>
+
+        <div class="header-actions">
+          <button id="sos-quick-btn" class="header-sos-btn" type="button" aria-label="Protokół SOS 60 sekund przed rozmową">
+            SOS
+          </button>
+          <button id="mode-quick-pill" class="header-mode-btn" type="button" aria-label="Przełącz tryb: Cicho, Głos lub Teren">
+            <span id="mode-quick-label">Cicho</span>
+          </button>
+          <button id="theme-toggle-btn" class="header-icon-btn" type="button" aria-label="Przełącz motyw jasny lub ciemny" title="Wygląd">
+            <span id="theme-icon-slot"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Canvas -->
+    <main id="app-main" class="app-main" tabindex="-1"></main>
+
+    <!-- Native iOS Tab Bar (4 tabs) -->
+    <nav id="app-nav" class="bottom-nav" aria-label="Nawigacja główna">
+      <button id="nav-today" class="nav-item" data-tab="today" type="button">
+        <span class="nav-icon-wrap">
+          <span class="nav-icon" data-icon="compass"></span>
+        </span>
+        <span class="nav-label">Dziś</span>
+      </button>
+      <button id="nav-roadmap" class="nav-item" data-tab="roadmap" type="button">
+        <span class="nav-icon-wrap">
+          <span class="nav-icon" data-icon="map"></span>
+        </span>
+        <span class="nav-label">Ścieżka</span>
+      </button>
+      <button id="nav-studio" class="nav-item" data-tab="studio" type="button">
+        <span class="nav-icon-wrap">
+          <span class="nav-icon" data-icon="mic"></span>
+          <span id="nav-studio-badge" class="nav-badge hidden" aria-label="Słabe punkty do utrwalenia"></span>
+        </span>
+        <span class="nav-label">Studio</span>
+      </button>
+      <button id="nav-bank" class="nav-item" data-tab="bank" type="button">
+        <span class="nav-icon-wrap">
+          <span class="nav-icon" data-icon="bookmark"></span>
+        </span>
+        <span class="nav-label">Bank</span>
+      </button>
+    </nav>
+
+    <!-- Toast Notification -->
+    <div id="toast-root" class="toast-root" role="status" aria-live="polite"></div>
+
+    <!-- Sheet Modal -->
+    <div id="modal-root" class="modal-root hidden" aria-hidden="true"></div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
