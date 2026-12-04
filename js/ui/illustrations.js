@@ -125,14 +125,14 @@ const DIAGRAMS = {
           <ellipse cx="32" cy="43" rx="11" ry="15" fill="var(--tint-soft)" stroke="var(--tint)" stroke-width="1.7"/>
           <line x1="32" y1="61" x2="32" y2="71" stroke="var(--tint)" stroke-width="1.3"/>
           <polyline points="29 68 32 72 35 68" fill="none" stroke="var(--tint)" stroke-width="1.3"/>
-          <text x="32" y="19" text-anchor="middle" font-family="var(--font-serif)" font-size="13" font-weight="700" fill="var(--ink-primary)">A</text>
+          <text x="32" y="19" text-anchor="middle" font-family="var(--font-display)" font-size="13" font-weight="700" fill="var(--ink-primary)">A</text>
         </g>
 
         <!-- 3. Samogłoska O -->
         <g transform="translate(186, 22)">
           <rect x="0" y="0" width="64" height="82" rx="10" fill="var(--bg-surface)" stroke="var(--tint)" stroke-width="1.25"/>
           <ellipse cx="32" cy="43" rx="9" ry="12" fill="var(--tint-soft)" stroke="var(--tint)" stroke-width="1.7"/>
-          <text x="32" y="19" text-anchor="middle" font-family="var(--font-serif)" font-size="13" font-weight="700" fill="var(--ink-primary)">O</text>
+          <text x="32" y="19" text-anchor="middle" font-family="var(--font-display)" font-size="13" font-weight="700" fill="var(--ink-primary)">O</text>
           <text x="32" y="71" text-anchor="middle" font-family="var(--font-text)" font-size="9" fill="var(--ink-tertiary)">miękko</text>
         </g>
 
@@ -140,7 +140,7 @@ const DIAGRAMS = {
         <g transform="translate(258, 22)">
           <rect x="0" y="0" width="64" height="82" rx="10" fill="var(--bg-surface)" stroke="var(--tint)" stroke-width="1.25"/>
           <ellipse cx="32" cy="43" rx="13" ry="9" fill="var(--tint-soft)" stroke="var(--tint)" stroke-width="1.7"/>
-          <text x="32" y="19" text-anchor="middle" font-family="var(--font-serif)" font-size="13" font-weight="700" fill="var(--ink-primary)">E</text>
+          <text x="32" y="19" text-anchor="middle" font-family="var(--font-display)" font-size="13" font-weight="700" fill="var(--ink-primary)">E</text>
           <text x="32" y="71" text-anchor="middle" font-family="var(--font-text)" font-size="9" fill="var(--ink-tertiary)">luźny opad</text>
         </g>
 
@@ -346,7 +346,7 @@ const DIAGRAMS = {
         <g transform="translate(16, 22)">
           <rect x="0" y="0" width="68" height="96" rx="11" fill="var(--bg-surface)" stroke="var(--tint)" stroke-width="1.4"/>
           <circle cx="34" cy="24" r="13" fill="var(--tint)"/>
-          <text x="34" y="28.5" text-anchor="middle" font-family="var(--font-serif)" font-size="13" font-weight="700" fill="#FAF8F4">P</text>
+          <text x="34" y="28.5" text-anchor="middle" font-family="var(--font-display)" font-size="13" font-weight="700" fill="#FAF8F4">P</text>
           <text x="34" y="54" text-anchor="middle" font-family="var(--font-text)" font-size="10.5" font-weight="700" fill="var(--ink-primary)">Teza</text>
           <text x="34" y="70" text-anchor="middle" font-family="var(--font-text)" font-size="8.6" fill="var(--ink-tertiary)">1 zdanie</text>
           <text x="34" y="82" text-anchor="middle" font-family="var(--font-text)" font-size="8.6" fill="var(--ink-tertiary)">sedna</text>
@@ -356,7 +356,7 @@ const DIAGRAMS = {
         <g transform="translate(96, 22)">
           <rect x="0" y="0" width="68" height="96" rx="11" fill="var(--bg-surface)" stroke="var(--separator)" stroke-width="1.2"/>
           <circle cx="34" cy="24" r="13" fill="var(--tint-soft)"/>
-          <text x="34" y="28.5" text-anchor="middle" font-family="var(--font-serif)" font-size="13" font-weight="700" fill="var(--tint)">R</text>
+          <text x="34" y="28.5" text-anchor="middle" font-family="var(--font-display)" font-size="13" font-weight="700" fill="var(--tint)">R</text>
           <text x="34" y="54" text-anchor="middle" font-family="var(--font-text)" font-size="10.5" font-weight="700" fill="var(--ink-primary)">Powód</text>
           <text x="34" y="70" text-anchor="middle" font-family="var(--font-text)" font-size="8.6" fill="var(--ink-tertiary)">dlaczego</text>
           <text x="34" y="82" text-anchor="middle" font-family="var(--font-text)" font-size="8.6" fill="var(--ink-tertiary)">tak sądzę</text>
@@ -366,7 +366,7 @@ const DIAGRAMS = {
         <g transform="translate(176, 22)">
           <rect x="0" y="0" width="68" height="96" rx="11" fill="var(--bg-surface)" stroke="var(--separator)" stroke-width="1.2"/>
           <circle cx="34" cy="24" r="13" fill="var(--tint-soft)"/>
-          <text x="34" y="28.5" text-anchor="middle" font-family="var(--font-serif)" font-size="13" font-weight="700" fill="var(--tint)">E</text>
+          <text x="34" y="28.5" text-anchor="middle" font-family="var(--font-display)" font-size="13" font-weight="700" fill="var(--tint)">E</text>
           <text x="34" y="54" text-anchor="middle" font-family="var(--font-text)" font-size="10.5" font-weight="700" fill="var(--ink-primary)">Przykład</text>
           <text x="34" y="70" text-anchor="middle" font-family="var(--font-text)" font-size="8.6" fill="var(--ink-tertiary)">1 krótki</text>
           <text x="34" y="82" text-anchor="middle" font-family="var(--font-text)" font-size="8.6" fill="var(--ink-tertiary)">konkret</text>
@@ -376,7 +376,7 @@ const DIAGRAMS = {
         <g transform="translate(256, 22)">
           <rect x="0" y="0" width="68" height="96" rx="11" fill="var(--bg-surface)" stroke="var(--green)" stroke-width="1.4"/>
           <circle cx="34" cy="24" r="13" fill="var(--green)"/>
-          <text x="34" y="28.5" text-anchor="middle" font-family="var(--font-serif)" font-size="13" font-weight="700" fill="#FAF8F4">P</text>
+          <text x="34" y="28.5" text-anchor="middle" font-family="var(--font-display)" font-size="13" font-weight="700" fill="#FAF8F4">P</text>
           <text x="34" y="54" text-anchor="middle" font-family="var(--font-text)" font-size="10.5" font-weight="700" fill="var(--green-ink)">Puenta</text>
           <text x="34" y="70" text-anchor="middle" font-family="var(--font-text)" font-size="8.6" fill="var(--ink-tertiary)">kropka ↘</text>
           <text x="34" y="82" text-anchor="middle" font-family="var(--font-text)" font-size="8.6" fill="var(--ink-tertiary)">i koniec</text>
@@ -403,7 +403,7 @@ const DIAGRAMS = {
         <!-- Kadr 1 -->
         <g transform="translate(14, 36)">
           <rect x="0" y="0" width="98" height="92" rx="10" fill="var(--bg-surface)" stroke="var(--tint)" stroke-width="1.2"/>
-          <text x="49" y="23" text-anchor="middle" font-family="var(--font-serif)" font-size="11.5" font-weight="700" fill="var(--ink-primary)">1. Imię + pauza</text>
+          <text x="49" y="23" text-anchor="middle" font-family="var(--font-display)" font-size="11.5" font-weight="700" fill="var(--ink-primary)">1. Imię + pauza</text>
           <text x="49" y="45" text-anchor="middle" font-family="var(--font-text)" font-size="9.2" fill="var(--ink-secondary)">Miękki start na</text>
           <text x="49" y="58" text-anchor="middle" font-family="var(--font-text)" font-size="9.2" fill="var(--ink-secondary)">nazwisku +</text>
           <text x="49" y="75" text-anchor="middle" font-family="var(--font-mono)" font-size="8.8" font-weight="700" fill="var(--tint)">1 s oddechu</text>
@@ -412,7 +412,7 @@ const DIAGRAMS = {
         <!-- Kadr 2 -->
         <g transform="translate(121, 36)">
           <rect x="0" y="0" width="98" height="92" rx="10" fill="var(--bg-surface)" stroke="var(--separator)" stroke-width="1.1"/>
-          <text x="49" y="23" text-anchor="middle" font-family="var(--font-serif)" font-size="11.5" font-weight="700" fill="var(--ink-primary)">2. Co robię</text>
+          <text x="49" y="23" text-anchor="middle" font-family="var(--font-display)" font-size="11.5" font-weight="700" fill="var(--ink-primary)">2. Co robię</text>
           <text x="49" y="45" text-anchor="middle" font-family="var(--font-text)" font-size="9.2" fill="var(--ink-secondary)">1 proste zdanie</text>
           <text x="49" y="58" text-anchor="middle" font-family="var(--font-text)" font-size="9.2" fill="var(--ink-secondary)">o studiach lub</text>
           <text x="49" y="71" text-anchor="middle" font-family="var(--font-text)" font-size="9.2" fill="var(--ink-secondary)">pracy (bez CV)</text>
@@ -421,7 +421,7 @@ const DIAGRAMS = {
         <!-- Kadr 3 -->
         <g transform="translate(228, 36)">
           <rect x="0" y="0" width="98" height="92" rx="10" fill="var(--bg-surface)" stroke="var(--green)" stroke-width="1.2"/>
-          <text x="49" y="23" text-anchor="middle" font-family="var(--font-serif)" font-size="11.5" font-weight="700" fill="var(--green-ink)">3. Haczyk ↘</text>
+          <text x="49" y="23" text-anchor="middle" font-family="var(--font-display)" font-size="11.5" font-weight="700" fill="var(--green-ink)">3. Haczyk ↘</text>
           <text x="49" y="45" text-anchor="middle" font-family="var(--font-text)" font-size="9.2" fill="var(--ink-secondary)">1 konkretny detal</text>
           <text x="49" y="58" text-anchor="middle" font-family="var(--font-text)" font-size="9.2" fill="var(--ink-secondary)">po godzinach,</text>
           <text x="49" y="71" text-anchor="middle" font-family="var(--font-text)" font-size="9.2" fill="var(--green-ink)">o który dopytają</text>
@@ -437,12 +437,12 @@ const DIAGRAMS = {
       <svg viewBox="0 0 340 144" class="diagram-svg" role="img" aria-label="Schemat niskoprogowego otwarcia przez wspólny kontekst tu i teraz">
         <!-- Ty -->
         <circle cx="54" cy="64" r="22" fill="var(--bg-surface)" stroke="var(--ink-primary)" stroke-width="1.5"/>
-        <text x="54" y="68" text-anchor="middle" font-family="var(--font-serif)" font-size="12" font-weight="700" fill="var(--ink-primary)">Ty</text>
+        <text x="54" y="68" text-anchor="middle" font-family="var(--font-display)" font-size="12" font-weight="700" fill="var(--ink-primary)">Ty</text>
         <text x="54" y="102" text-anchor="middle" font-family="var(--font-mono)" font-size="8.6" fill="var(--ink-tertiary)">5 s decyzji</text>
 
         <!-- Rozmówca -->
         <circle cx="286" cy="64" r="22" fill="var(--bg-surface)" stroke="var(--ink-secondary)" stroke-width="1.5"/>
-        <text x="286" y="68" text-anchor="middle" font-family="var(--font-serif)" font-size="11.5" font-weight="600" fill="var(--ink-primary)">Ktoś</text>
+        <text x="286" y="68" text-anchor="middle" font-family="var(--font-display)" font-size="11.5" font-weight="600" fill="var(--ink-primary)">Ktoś</text>
         <text x="286" y="102" text-anchor="middle" font-family="var(--font-mono)" font-size="8.6" fill="var(--ink-tertiary)">otwiera się</text>
 
         <!-- Most wspólnego kontekstu pośrodku -->
@@ -512,7 +512,7 @@ const DIAGRAMS = {
 
         <!-- Złota strefa (Prawy górny kwadrant) -->
         <rect x="176" y="24" width="128" height="50" rx="10" fill="var(--green-soft)" stroke="var(--green)" stroke-width="1.4"/>
-        <text x="240" y="45" text-anchor="middle" font-family="var(--font-serif)" font-size="12" font-weight="700" fill="var(--green-ink)">Naturalny luz</text>
+        <text x="240" y="45" text-anchor="middle" font-family="var(--font-display)" font-size="12" font-weight="700" fill="var(--green-ink)">Naturalny luz</text>
         <text x="240" y="61" text-anchor="middle" font-family="var(--font-text)" font-size="8.8" fill="var(--green-ink)">spokój + uśmiech + wzrok</text>
 
         <!-- Pozostałe kwadranty (stonowane) -->
@@ -559,7 +559,7 @@ const DIAGRAMS = {
           <rect x="4" y="5" width="128" height="72" rx="10" fill="var(--bg-surface)" stroke="var(--separator)" stroke-width="1"/>
           <rect x="0" y="0" width="128" height="72" rx="10" fill="var(--bg-surface)" stroke="var(--tint)" stroke-width="1.35"/>
           <text x="14" y="21" font-family="var(--font-mono)" font-size="8.5" font-weight="700" fill="var(--tint)">BANK HISTORII</text>
-          <text x="14" y="39" font-family="var(--font-serif)" font-size="11.5" font-weight="700" fill="var(--ink-primary)">Akcja z kurierem</text>
+          <text x="14" y="39" font-family="var(--font-display)" font-size="11.5" font-weight="700" fill="var(--ink-primary)">Akcja z kurierem</text>
           <text x="14" y="55" font-family="var(--font-text)" font-size="8.8" fill="var(--ink-tertiary)">Gotowe na kawę w pracy</text>
           <text x="64" y="100" text-anchor="middle" font-family="var(--font-text)" font-size="9" fill="var(--green-ink)" font-weight="600">Zawsze masz o czym gadać</text>
         </g>
@@ -629,7 +629,7 @@ const DIAGRAMS = {
 
         <!-- Ty na dole -->
         <circle cx="170" cy="116" r="19" fill="var(--btn-primary-bg)"/>
-        <text x="170" y="120" text-anchor="middle" font-family="var(--font-serif)" font-size="11.5" font-weight="700" fill="var(--btn-primary-fg)">Ty</text>
+        <text x="170" y="120" text-anchor="middle" font-family="var(--font-display)" font-size="11.5" font-weight="700" fill="var(--btn-primary-fg)">Ty</text>
 
         <text x="72" y="84" text-anchor="middle" font-family="var(--font-mono)" font-size="8.4" fill="var(--green-ink)">3 s wzroku</text>
         <text x="272" y="114" text-anchor="middle" font-family="var(--font-text)" font-size="9" fill="var(--ink-secondary)">Seria mikro-rozmów</text>

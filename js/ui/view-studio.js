@@ -434,7 +434,7 @@ function renderWarmupRunner(container, nav, routineId = 'express') {
         <div class="group group-pad stack-sm">
           <div>
             <div class="section-label">${esc(routine.title)}</div>
-            <h2 style="font-family: var(--font-serif); font-size: 1.24rem; font-weight: 600; margin-top: 4px;">${esc(cur.title)}</h2>
+            <h2 style="font-family: var(--font-display); font-size: 1.24rem; font-weight: 600; margin-top: 4px;">${esc(cur.title)}</h2>
           </div>
 
           ${renderIllustration(stepDiagramKey, { compact: true })}
@@ -514,7 +514,7 @@ function renderCheatSheetRunner(container, nav, moduleId) {
         <span class="session-counter">Ściągawka · 15%</span>
       </div>
 
-      <h2 style="font-family: var(--font-serif); font-size: 1.42rem; font-weight: 600; letter-spacing: -0.02em;">${esc(mod.title)}</h2>
+      <h2 style="font-family: var(--font-display); font-size: 1.42rem; font-weight: 600; letter-spacing: -0.02em;">${esc(mod.title)}</h2>
 
       <div class="group group-pad">
         <div class="section-label" style="margin-bottom: 6px;">Esencja techniki</div>
@@ -692,7 +692,7 @@ function renderVoiceStudioRunner(container, nav, { moduleId = null, impromptu = 
 
         <div class="group group-pad stack-sm">
           <div class="row-between">
-            <h2 style="font-family: var(--font-serif); font-size: 1.24rem; font-weight: 600;">${esc(drill.title)}</h2>
+            <h2 style="font-family: var(--font-display); font-size: 1.24rem; font-weight: 600;">${esc(drill.title)}</h2>
             ${
               impromptu
                 ? `<button id="vs-reroll" class="btn btn-sm btn-tinted" type="button">${icon('rotate', 14)} Inny</button>`
