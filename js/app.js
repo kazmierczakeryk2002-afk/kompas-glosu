@@ -28,7 +28,7 @@ function applyTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) {
-    metaTheme.setAttribute('content', theme === 'dark' ? '#000000' : '#E8E8EE');
+    metaTheme.setAttribute('content', theme === 'dark' ? '#121110' : '#F3EFE8');
   }
   const appleBar = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
   if (appleBar) {

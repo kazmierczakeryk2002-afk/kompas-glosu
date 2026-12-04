@@ -98,6 +98,7 @@ export function renderTodayView(container, nav) {
   container.innerHTML = `
     <div class="view-enter">
       <h1 class="large-title">Dziś</h1>
+      <p class="page-tagline">Wolniej. Luźniej. Z pauzą.</p>
 
       <!-- Szybki przycisk SOS 60s -->
       <button id="today-sos-btn" class="sos-banner" type="button">
@@ -189,27 +190,27 @@ export function renderTodayView(container, nav) {
           : ''
       }
 
-      <!-- Główna karta rekomendowanego kroku -->
+      <!-- Główna karta rekomendowanego kroku (Editorial Focus Card) -->
       <div class="section-header">
         <span class="section-label">Teraz na tapecie · ${esc(mod.code)}</span>
         <button id="today-open-mod" class="section-action" type="button">Szczegóły modułu</button>
       </div>
-      <div class="group group-pad stack-sm">
+      <div class="hero-focus stack-sm">
         <div class="row-between">
           <span class="meta-dot ${
             modComp.statusTone === 'green' ? 'is-green' : modComp.statusTone === 'orange' ? 'is-orange' : 'is-blue'
           }">${esc(modComp.statusLabel)}</span>
-          <span class="row-sub tabular">${modComp.percent}%</span>
+          <span class="hero-pct tabular">${modComp.percent}%</span>
         </div>
         <div>
-          <div class="row-title is-strong" style="font-size: 1.06rem;">${esc(mod.title)}</div>
-          <div class="row-sub" style="margin-top: 3px;">${esc(rec.reason)}</div>
+          <div class="hero-title">${esc(mod.title)}</div>
+          <div class="hero-sub">${esc(rec.reason)}</div>
         </div>
         <div class="progress-track">
-          <div class="progress-fill ${modComp.isFullyDone ? 'is-done' : modComp.quietDone ? 'is-warn' : ''}" style="width:${modComp.percent}%"></div>
+          <div class="progress-fill ${modComp.isFullyDone ? 'is-done' : ''}" style="width:${modComp.percent}%"></div>
         </div>
 
-        <button id="today-start-rec" class="btn btn-primary btn-full" type="button" style="margin-top: 2px;">
+        <button id="today-start-rec" class="btn btn-hero btn-full" type="button" style="margin-top: 4px;">
           ${esc(rec.step.label)}${rec.step.label.includes(rec.step.duration) ? '' : ` · ${esc(rec.step.duration)}`}
         </button>
 
@@ -217,7 +218,7 @@ export function renderTodayView(container, nav) {
           ${MODULE_STEPS.map((st) => {
             const done = Boolean(modComp.steps[st.key]);
             return `
-              <button class="btn-plain" style="font-size:0.76rem; color:${done ? 'var(--green-ink)' : 'var(--ink-tertiary)'};" data-quick-step="${st.key}" type="button">
+              <button class="hero-step-btn ${done ? 'is-done' : ''}" data-quick-step="${st.key}" type="button">
                 ${done ? '✓ ' : ''}${esc(st.shortLabel)}
               </button>
             `;
