@@ -22,7 +22,12 @@ import {
   saveAudioBlob
 } from '../engine/recorder.js';
 import { renderMixRunner } from './runner-mix.js';
-import { icon, esc, plPlural, formatScriptHtml } from './icons.js';
+import { icon, esc, plPlural, formatScriptHtml, formatRichText } from './icons.js';
+import {
+  renderIllustration,
+  MODULE_DIAGRAM_MAP,
+  WARMUP_STEP_DIAGRAMS
+} from './illustrations.js';
 
 let activeTimers = [];
 let activeObjectUrls = [];
@@ -259,9 +264,10 @@ function renderSosRunner(container, nav) {
               ? `
             <div class="group group-pad stack-md">
               <div class="section-label">0:25 – 0:40 · Szybki reset bruksizmu i postawy</div>
+              ${renderIllustration('jaw_rest', { compact: true })}
               <div class="stack-sm">
                 <div class="explain-block">
-                  <div class="explain-kicker">1. Zęby luźno (3 mm przestrzeni)</div>
+                  <div class="explain-kicker">1. Zęby luźno (2–3 mm przestrzeni)</div>
                   <div class="explain-why">Rozdziel zęby górne i dolne. Poczuj, że broda delikatnie opada pod własnym ciężarem.</div>
                 </div>
                 <div class="explain-block">
@@ -415,6 +421,7 @@ function renderWarmupRunner(container, nav, routineId = 'express') {
     }
     const cur = routine.steps[stepIdx];
     const pct = Math.round((stepIdx / routine.steps.length) * 100);
+    const stepDiagramKey = (WARMUP_STEP_DIAGRAMS[routine.id] || [])[stepIdx] || 'jaw_rest';
 
     container.innerHTML = `
       <div class="view-enter session-shell">
@@ -424,17 +431,19 @@ function renderWarmupRunner(container, nav, routineId = 'express') {
         </div>
         <div class="progress-track"><div class="progress-fill is-teal" style="width:${pct}%"></div></div>
 
-        <div class="group group-pad stack-md">
+        <div class="group group-pad stack-sm">
           <div>
             <div class="section-label">${esc(routine.title)}</div>
-            <h2 style="font-size: 1.2rem; font-weight: 700; margin-top: 4px;">${esc(cur.title)}</h2>
+            <h2 style="font-family: var(--font-serif); font-size: 1.24rem; font-weight: 600; margin-top: 4px;">${esc(cur.title)}</h2>
           </div>
+
+          ${renderIllustration(stepDiagramKey, { compact: true })}
 
           <div id="wu-clock" class="timer-readout">${fmtClock(remaining)}</div>
 
           <div class="explain-block">
             <div class="explain-kicker">Instrukcja</div>
-            <div class="explain-why" style="font-size: 0.92rem; color: var(--ink-primary);">${esc(cur.cue)}</div>
+            <div class="explain-why" style="font-size: 0.91rem; color: var(--ink-primary);">${esc(cur.cue)}</div>
           </div>
 
           <div class="row-gap">
@@ -496,6 +505,7 @@ function renderWarmupRunner(container, nav, routineId = 'express') {
 function renderCheatSheetRunner(container, nav, moduleId) {
   const mod = getModuleById(moduleId);
   const cs = mod.cheatSheet;
+  const diag = MODULE_DIAGRAM_MAP[mod.id] || {};
 
   container.innerHTML = `
     <div class="view-enter session-shell">
@@ -504,12 +514,15 @@ function renderCheatSheetRunner(container, nav, moduleId) {
         <span class="session-counter">Ściągawka · 15%</span>
       </div>
 
-      <h2 style="font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em;">${esc(mod.title)}</h2>
+      <h2 style="font-family: var(--font-serif); font-size: 1.42rem; font-weight: 600; letter-spacing: -0.02em;">${esc(mod.title)}</h2>
 
       <div class="group group-pad">
         <div class="section-label" style="margin-bottom: 6px;">Esencja techniki</div>
-        <p style="font-size: 0.94rem; color: var(--ink-primary); line-height: 1.52;">${esc(cs.coreIdea)}</p>
+        <p style="font-size: 0.94rem; color: var(--ink-primary); line-height: 1.52;">${formatRichText(cs.coreIdea)}</p>
       </div>
+
+      ${diag.cheatSheet ? renderIllustration(diag.cheatSheet, { kicker: 'Schemat wizualny' }) : ''}
+      ${diag.secondary ? renderIllustration(diag.secondary, { kicker: 'Dokładna technika', compact: true }) : ''}
 
       <div class="section-header" style="margin-top: 10px;">
         <span class="section-label">3 konkretne wzory</span>
@@ -522,7 +535,7 @@ function renderCheatSheetRunner(container, nav, moduleId) {
               <div class="row-main">
                 <div class="row-title is-strong">${esc(f.label)}</div>
                 <div class="formula-pattern">${esc(f.pattern)}</div>
-                <div class="row-sub" style="margin-top: 5px; color: var(--ink-secondary);">${esc(f.example)}</div>
+                <div class="row-sub" style="margin-top: 5px; color: var(--ink-secondary);">${formatRichText(f.example)}</div>
               </div>
             </div>
           `
@@ -602,12 +615,22 @@ function renderVoiceStudioRunner(container, nav, { moduleId = null, impromptu = 
   let savedSampleId = null;
   let micErrorMsg = '';
 
+  const IMPROMPTU_DIAGRAM_BY_CAT = {
+    Przedstawienie: 'intro_frames',
+    PREP: 'prep_framework',
+    Story: 'story_arc',
+    'Small talk': 'opener_context',
+    'Praca / Studia': 'prep_framework',
+    Charyzma: 'group_gaze'
+  };
+
   function getActiveDrill() {
     if (customStory) {
       return {
         badge: 'Bank Historii · Praktyka na głos',
         title: customStory.title,
         durationSec: 45,
+        diagramKey: customStory.title?.startsWith('Moje Intro') ? 'intro_frames' : 'story_arc',
         focus: 'Haczyk/Scena → Kontrast → Pauza przed zwrotem → Czysta puenta',
         prompt: 'Opowiedz tę zapisaną sytuację w 30–45 sekund jak znajomemu przy kawie — z luźną szczęką i wyraźną pauzą przed puentą.',
         script: customStory.text,
@@ -623,6 +646,7 @@ function renderVoiceStudioRunner(container, nav, { moduleId = null, impromptu = 
     if (isModuleDrill && mod) {
       return {
         badge: `${mod.code} · Studio Głosu (35%)`,
+        diagramKey: (MODULE_DIAGRAM_MAP[mod.id] || {}).voice || null,
         ...mod.voiceDrill
       };
     }
@@ -631,6 +655,7 @@ function renderVoiceStudioRunner(container, nav, { moduleId = null, impromptu = 
       badge: `Losowe wyzwanie · ${p.category}`,
       title: p.title,
       durationSec: p.durationSec,
+      diagramKey: IMPROMPTU_DIAGRAM_BY_CAT[p.category] || 'intonation_pause',
       focus: p.cue,
       prompt: p.prompt,
       script: '',
@@ -667,7 +692,7 @@ function renderVoiceStudioRunner(container, nav, { moduleId = null, impromptu = 
 
         <div class="group group-pad stack-sm">
           <div class="row-between">
-            <h2 style="font-size: 1.18rem; font-weight: 700;">${esc(drill.title)}</h2>
+            <h2 style="font-family: var(--font-serif); font-size: 1.24rem; font-weight: 600;">${esc(drill.title)}</h2>
             ${
               impromptu
                 ? `<button id="vs-reroll" class="btn btn-sm btn-tinted" type="button">${icon('rotate', 14)} Inny</button>`
@@ -675,6 +700,7 @@ function renderVoiceStudioRunner(container, nav, { moduleId = null, impromptu = 
             }
           </div>
           <p class="row-sub" style="color: var(--ink-secondary); font-size: 0.88rem;">${esc(drill.prompt)}</p>
+          ${drill.diagramKey ? renderIllustration(drill.diagramKey, { compact: true }) : ''}
           <div class="hint-box"><strong>Cel mechaniczny:</strong> ${esc(drill.focus)}</div>
           ${drill.script ? `<div class="script-card" style="font-size: 0.96rem;">${formatScriptHtml(drill.script)}</div>` : ''}
           <p class="row-sub">${esc(drill.pacingTip)}</p>

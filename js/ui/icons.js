@@ -26,6 +26,12 @@ export function formatScriptHtml(text = '') {
     .replace(/\|/g, '<span class="pause-marker" title="Krótka pauza 1 s">pauza</span>');
 }
 
+export function formatRichText(text = '') {
+  return esc(text)
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+}
+
 export function formatDatePl(isoOrKey) {
   if (!isoOrKey) return '';
   const d = new Date(isoOrKey.length === 10 ? `${isoOrKey}T12:00:00` : isoOrKey);

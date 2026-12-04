@@ -12,7 +12,8 @@ import {
   resetState
 } from '../engine/state.js';
 import { loadAudioBlob, deleteAudioBlob } from '../engine/recorder.js';
-import { icon, esc, plPlural, formatDatePl, formatScriptHtml } from './icons.js';
+import { icon, esc, plPlural, formatDatePl, formatScriptHtml, formatRichText } from './icons.js';
+import { renderIllustration } from './illustrations.js';
 
 let bankSubTab = 'intros'; // 'intros' | 'stories' | 'wins' | 'settings'
 const tagLabelMap = new Map(FEEDBACK_TAGS.map((t) => [t.id, t.label]));
@@ -77,6 +78,8 @@ function renderIntrosTab(el, nav) {
 
   el.innerHTML = `
     <div class="stack-md">
+      ${renderIllustration('intro_frames', { kicker: 'Schemat 15 sekund (podpięty pod SOS)', compact: true })}
+
       <div class="hint-box">
         <strong>Twoje karty pod przyciskiem SOS:</strong> wpisz tu swoje prawdziwe imię, nazwisko i 1 haczyk. Znak <code>|</code> oznacza 1-sekundową pauzę na spokojny wydech.
       </div>
@@ -155,11 +158,14 @@ function renderStoriesTab(el, nav) {
       ${
         state.stories.length === 0
           ? `
-          <div class="group group-pad">
-            <div class="row-title is-strong">Jeszcze pusto — dodaj pierwszy moment powyżej</div>
-            <p class="row-sub" style="margin-top:4px;">
-              Zasada Matthew Dicksa: po 10 dniach masz w kieszeni gotową listę lekkich historii do opowiedzenia w pracy i ze znajomymi.
-            </p>
+          <div class="stack-sm">
+            ${renderIllustration('homework_life', { kicker: 'Metoda Matthew Dicksa', compact: true })}
+            <div class="group group-pad">
+              <div class="row-title is-strong">Jeszcze pusto — dodaj pierwszy moment powyżej</div>
+              <p class="row-sub" style="margin-top:4px;">
+                Po 10 dniach masz w kieszeni gotową listę lekkich historii do opowiedzenia w pracy i ze znajomymi.
+              </p>
+            </div>
           </div>
         `
           : `
@@ -504,7 +510,7 @@ function renderSettingsTab(el, nav) {
                 <span class="chevron">${icon('chevronRight', 15)}</span>
               </summary>
               <div class="ios-details-body stack-xs">
-                <p style="font-size:0.86rem; color:var(--ink-secondary); line-height:1.45;">${esc(m.cheatSheet.coreIdea)}</p>
+                <p style="font-size:0.86rem; color:var(--ink-secondary); line-height:1.45;">${formatRichText(m.cheatSheet.coreIdea)}</p>
                 <button class="btn btn-sm btn-tinted" style="margin-top:6px;" data-open-cs-mod="${m.id}" type="button">Otwórz pełną ściągawkę (${esc(m.code)})</button>
               </div>
             </details>

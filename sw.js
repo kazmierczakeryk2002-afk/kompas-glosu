@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kompas-glosu-v2';
+const CACHE_NAME = 'kompas-glosu-v3';
 
 const APP_ASSETS = [
   './',
@@ -17,6 +17,7 @@ const APP_ASSETS = [
   './js/engine/state.js',
   './js/engine/recorder.js',
   './js/ui/icons.js',
+  './js/ui/illustrations.js',
   './js/ui/view-today.js',
   './js/ui/view-roadmap.js',
   './js/ui/view-studio.js',
