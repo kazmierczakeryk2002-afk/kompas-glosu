@@ -1092,11 +1092,57 @@ button.stat-cell:active {
 
 .diagram-canvas {
   width: 100%;
-  border-radius: 9px;
+  border-radius: 10px;
   background: var(--bg-page);
   border: 1px solid var(--separator);
   overflow: hidden;
 }
+
+.diagram-canvas.is-photo {
+  background: #141D1A;
+  border-color: rgba(20, 29, 26, 0.16);
+}
+
+[data-theme="dark"] .diagram-canvas.is-photo {
+  border-color: rgba(235, 245, 240, 0.11);
+}
+
+.diagram-media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  height: auto;
+}
+
+.diagram-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: 2px 4px 0;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.legend-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--ink-tertiary);
+}
+
+.legend-item.is-green { color: var(--green-ink); }
+.legend-item.is-green .legend-dot { background: var(--green); }
+.legend-item.is-red { color: var(--red); }
+.legend-item.is-red .legend-dot { background: var(--red); }
 
 .diagram-svg {
   display: block;

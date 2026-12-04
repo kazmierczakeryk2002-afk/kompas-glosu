@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kompas-glosu-v4';
+const CACHE_NAME = 'kompas-glosu-v5';
 
 const APP_ASSETS = [
   './',
@@ -10,6 +10,14 @@ const APP_ASSETS = [
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',
   './icons/favicon-32.png',
+  './images/masseter_massage.webp',
+  './images/jaw_rest_tmj.webp',
+  './images/mouth_vowels.webp',
+  './images/rib_diaphragm.webp',
+  './images/sovt_vocal_tract.webp',
+  './images/easy_onset_larynx.webp',
+  './images/posture_warmth.webp',
+  './images/group_presence.webp',
   './js/app.js',
   './js/data/curriculum.js',
   './js/data/modules-part1.js',
